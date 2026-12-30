@@ -1,0 +1,89 @@
+[project]
+name = "cyd"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "ericmiguel", email = "eric.mrib@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+cyd = "cyd:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "micropython-esp32-stubs>=1.29.0.post1",
+    "pyrefly>=1.5.3",
+    "ruff>=0.17.8",
+]
+
+[tool.pyrefly]
+project-includes = ["firmware", "src"]
+project-excludes = ["**/.venv/**"]
+search-path = ["firmware/lib", "src", ".venv/lib/python3.12/site-packages"]
+python-version = "3.10"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+indent-width = 4
+builtins = ["ptr8", "ptr16", "ptr32"]
+extend-exclude = [".venv"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+docstring-code-format = true
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # Pyflakes
+    "I",    # isort
+    "N",    # pep8-naming
+    "UP",   # pyupgrade (MicroPython-safe with target-version = "py310")
+    "B",    # flake8-bugbear
+    "C4",   # flake8-comprehensions
+    "SIM",  # flake8-simplify
+    "PIE",  # flake8-pie
+    "PL",   # Pylint subset
+    "RUF",  # Ruff-specific rules
+    "ARG",  # flake8-unused-arguments
+    "ERA",  # eradicate (commented-out code)
+    "TID",  # flake8-tidy-imports
+    "Q",    # flake8-quotes
+    "RET",  # flake8-return
+]
+ignore = [
+    # MicroPython uses `"{}".format(...)` widely and older string patterns remain valid
+    "UP032",
+    # Hardware/driver APIs and Viper kernels naturally have many parameters/locals/branches
+    "PLR0912",
+    "PLR0913",
+    "PLR0915",
+    "PLR0917",
+]
+
+[tool.ruff.lint.isort]
+force-single-line = true
+order-by-type = true
+known-first-party = ["cyd", "st7789"]
+lines-after-imports = 2
+
+[tool.ruff.lint.pylint]
+allow-magic-value-types = ["int", "str", "bytes"]
+
+[tool.ruff.lint.per-file-ignores]
+# MicroPython's hardware-side modules import flat names from the flash root
+"firmware/apps/eyes.py" = [
+    "PLW0603",  # Global dirty-band bounds avoid per-frame tuple allocations
+    "N806",     # Uppercase `R` kept from original generator heart geometry
+]
