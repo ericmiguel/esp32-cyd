@@ -1,7 +1,7 @@
 [project]
 name = "cyd"
 version = "0.1.0"
-description = "Add your description here"
+description = "MicroPython drivers, calibration utilities, and apps for the ESP32-2432S028R (CYD, ST7789)"
 readme = "README.md"
 authors = [
     { name = "ericmiguel", email = "eric.mrib@gmail.com" }
